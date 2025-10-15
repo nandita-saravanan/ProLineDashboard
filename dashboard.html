@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Line | Dashboard</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #050510;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: linear-gradient(90deg, #001833, #001f4d);
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 0 25px #00bfff;
+  }
+
+  header h1 {
+    color: #00bfff;
+    font-size: 2.4em;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 10px #00bfff, 0 0 25px #0088ff;
+    margin: 0;
+  }
+
+  .dashboard {
+    max-width: 1100px;
+    margin: 50px auto;
+    background: rgba(15, 15, 30, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.3);
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .user-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 2px solid rgba(0, 191, 255, 0.2);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+  }
+
+  .user-info div span {
+    color: #00bfff;
+    font-weight: 600;
+    text-shadow: 0 0 6px #00bfff;
+  }
+
+  .product-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .product-section img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid #00bfff;
+    box-shadow: 0 0 25px #00bfff;
+    animation: glow 2.5s infinite alternate;
+  }
+
+  .product-details {
+    flex: 1;
+  }
+
+  .product-details h2 {
+    color: #00bfff;
+    font-size: 2em;
+    text-shadow: 0 0 10px #00bfff, 0 0 25px #0088ff;
+    margin-bottom: 25px;
+  }
+
+  .detail-item {
+    margin: 12px 0;
+    font-size: 1.1em;
+  }
+
+  .detail-item span {
+    color: #00bfff;
+    font-weight: 600;
+    text-shadow: 0 0 5px #00bfff;
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 10px #00bfff; }
+    50% { box-shadow: 0 0 30px #00eaff; }
+    100% { box-shadow: 0 0 10px #00bfff; }
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 15px;
+    color: #aaa;
+    font-size: 0.9em;
+    border-top: 1px solid rgba(0, 191, 255, 0.2);
+  }
+
+  /* Button for future logout or update */
+  .action-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #00bfff, #0078d7);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 0 15px #00bfff;
+    transition: 0.3s;
+  }
+
+  .action-btn:hover {
+    box-shadow: 0 0 30px #00eaff;
+    background: linear-gradient(90deg, #00eaff, #008cff);
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-section {
+      flex-direction: column;
+      align-items: center;
+    }
+    .product-section img {
+      width: 85%;
+      height: auto;
+    }
+    .product-details {
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pro Line Dashboard</h1>
+</header>
+
+<div class="dashboard">
+  <div class="user-info">
+    <div><strong>User:</strong> <span id="username">Loading...</span></div>
+    <div><strong>Login:</strong> <span id="email">Loading...</span></div>
+  </div>
+
+  <div class="product-section">
+    <img src="OIP.jpg" alt="Product Image">
+
+    <div class="product-details">
+      <h2>Product</h2>
+      <div class="detail-item"><span>NFC Tag ID:</span> NFC001</div>
+      <div class="detail-item"><span>Product Name:</span> Mixer Grinder</div>
+      <div class="detail-item"><span>SKU:</span> MG123</div>
+      <div class="detail-item"><span>Production Line:</span> Line 1</div>
+      <div class="detail-item"><span>Shift:</span> Morning</div>
+      <div class="detail-item"><span>Quantity:</span> 1</div>
+      <div class="detail-item"><span>QC Status:</span> ✅ Passed</div>
+      <div class="detail-item"><span>Timestamp:</span> 2025-10-15 08:15:30</div>
+      <a href="login.html" class="action-btn">Return to Login</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Pro Line Systems | Smart Production Tracking
+</footer>
+
+<script>
+// Retrieve stored user data
+const username = localStorage.getItem('username');
+const email = localStorage.getItem('email');
+
+if (!username || !email) {
+  window.location.href = 'login.html';
+} else {
+  document.getElementById('username').textContent = username;
+  document.getElementById('email').textContent = email;
+}
+</script>
+
+</body>
+</html>
